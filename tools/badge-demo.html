@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Badge playground. Run `npm run preview:badge`, then open this file in a browser.
+     Pick a background, position and theme; the page reloads with the badge on it.
+     The script is loaded with a timestamp so the browser never shows a cached copy.
+     See docs/BADGE.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badge playground</title>
+<style>
+  :root{--bg:#f4f4f1;--ink:#16161a;--mute:#6b6b70;--card:#e7e7e2}
+  body.dark{--bg:#0e1013;--ink:#eceef1;--mute:#8b9099;--card:#1a1d22}
+  body.colour{--bg:#2f4bd8;--ink:#fff;--mute:#c9d2ff;--card:#3d59e6}
+  body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:250vh}
+  .bar{position:sticky;top:0;z-index:2;display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:14px 24px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+  .bar b{margin-right:auto}
+  label{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:13px}
+  select,button{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:transparent;color:var(--ink)}
+  main{padding:64px 24px;max-width:900px}
+  h1{font-size:44px;line-height:1.1;margin:0 0 16px}
+  p{color:var(--mute);max-width:560px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  .grid div{height:180px;border-radius:14px;background:var(--card)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Badge playground</b>
+  <label>Background <select id="bg"><option>light</option><option>dark</option><option>colour</option></select></label>
+  <label>Position <select id="position"><option>bottom-right</option><option>bottom-left</option><option>bottom-center</option><option>top-right</option><option>top-left</option></select></label>
+  <label>Theme <select id="theme"><option>auto</option><option>dark</option><option>light</option></select></label>
+  <button id="reset" title="Forget this visit, so the greeting and bubbles show again">Reset visit</button>
+</div>
+<main>
+  <h1>A client's website goes here.</h1>
+  <p>Hover or click the badge. Scroll down past most of the page to see the one-time bubble. Leave the page alone for about 25 seconds to see the first attention moment.</p>
+  <div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const pick = (id, d) => { const v = q.get(id) || d; document.getElementById(id).value = v; return v; };
+  const bg = pick('bg', 'light'), position = pick('position', 'bottom-right'), theme = pick('theme', 'auto');
+  document.body.className = bg === 'light' ? '' : bg;
+  document.querySelectorAll('select').forEach((s) => s.addEventListener('change', () => {
+    const n = new URLSearchParams(); document.querySelectorAll('select').forEach((x) => n.set(x.id, x.value));
+    location.search = n.toString();
+  }));
+  document.getElementById('reset').onclick = () => { sessionStorage.clear(); localStorage.removeItem('yb-greeted'); location.reload(); };
+  // Always the newest build: the timestamp makes every load a new URL, so no cache applies.
+  const s = document.createElement('script');
+  s.src = 'http://localhost:4322/badge.js?t=' + Date.now();
+  s.dataset.position = position;
+  s.dataset.theme = theme;
+  s.defer = true;
+  document.body.append(s);
+</script>
+</body>
+</html>

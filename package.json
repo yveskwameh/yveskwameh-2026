@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro build && wrangler dev --port 4321",
+    "preview:badge": "astro build && wrangler dev --port 4322",
     "deploy:manual": "astro build && wrangler deploy",
     "check": "astro check",
     "astro": "astro",
@@ -19,6 +20,7 @@
     "astro": "^7.3.1"
   },
   "devDependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
     "pixelarticons": "^2.4.1",
     "wrangler": "^4"
   },

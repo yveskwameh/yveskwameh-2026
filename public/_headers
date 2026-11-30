@@ -70,3 +70,10 @@
 
 /audio/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+
+# The "Built by Yves" badge, embedded on client sites (docs/BADGE.md). Short freshness on
+# purpose: an edit here should reach every site carrying it within minutes, and a stale
+# copy is still served instantly while the fresh one is fetched behind it.
+/badge.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
